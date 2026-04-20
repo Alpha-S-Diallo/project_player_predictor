@@ -2,6 +2,7 @@ from team import Team
 from players_class import Player
 
 
+
 # 6 prem teams
 
 
@@ -20,7 +21,7 @@ from players_class import Player
  
 barcelona = Team("Barcelona")
  
-# Goalkeepers
+# Goalkeeperss
 barcelona.add_player(Player("Ter Stegen",     "GK", "Barcelona", 15, 68, 14, 75, 22, 35))  # 86 OVR, injured all season
 barcelona.add_player(Player("Szczesny",       "GK", "Barcelona", 14, 58, 13, 75, 20, 34))  # 84 OVR
 barcelona.add_player(Player("Joan Garcia",    "GK", "Barcelona", 14, 55, 14, 72, 20, 32))  # 83 OVR
@@ -36,7 +37,6 @@ barcelona.add_player(Player("Iñigo Martínez", "CB", "Barcelona", 22, 64, 82, 8
 barcelona.add_player(Player("Baldé",          "LB", "Barcelona", 52, 70, 78, 72, 76, 87))  # 83 OVR
 barcelona.add_player(Player("Gerard Martín",  "LB", "Barcelona", 45, 64, 72, 68, 66, 76))  # 74 OVR
 
-print(barcelona.get_players_by_position("GK"))
  
 # Midfielders
 barcelona.add_player(Player("Pedri",          "CM", "Barcelona", 73, 85, 78, 77, 91, 77))  # 89 OVR — ea.com confirmed
