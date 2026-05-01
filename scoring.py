@@ -1,6 +1,4 @@
-import lineup
 from lineup import generate_lineup
-import team
 import random
 
 
@@ -34,16 +32,6 @@ def score_player(player,position):
              player.pace * weights["pace"])
     return score
 
-
-
-
-def score_team(team):
-    lineup = generate_lineup(team)
-    total_score = 0
-    for position, player in lineup.items():
-        player_score = score_player(player, position)
-        total_score += player_score
-    return total_score
 
 
 

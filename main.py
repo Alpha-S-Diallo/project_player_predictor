@@ -2,14 +2,19 @@ from scoring import score_match, score_fixed_lineup, score_player
 import seed
 import random
 from lineup import generate_lineup
+from visualize import show_all
 
 barcelona   = seed.barcelona
 real_madrid = seed.real_madrid
-lyon        = seed.lyon
 atletico    = seed.atletico
-chelsea     = seed.chelsea
+liverpool   = seed.liverpool
 arsenal     = seed.arsenal
-psg = seed.psg
+man_city    = seed.man_city
+chelsea     = seed.chelsea
+tottenham   = seed.tottenham
+man_united  = seed.man_united
+psg         = seed.psg
+lyon        = seed.lyon
 
 
 
@@ -81,38 +86,43 @@ def find_best_lineup(my_team, opponent, pop_size=20, generations=30, survivors=5
       3. Fill back up to pop_size by mutating the survivors
     Returns the best lineup found and its win rate.
     """
-    # generation 0: completely random starting population
     population = generate_population(my_team, pop_size)
 
-    for gen in range(generations):
-        # score every lineup in the population
-        scored = [(lineup_win_rate(lineup, opponent, sims), lineup) for lineup in population]
+    history_rates   = []
+    history_lineups = []
 
-        # sort best to worst
+    overall_best_rate   = 0
+    overall_best_lineup = None
+
+    for gen in range(generations):
+        scored = [(lineup_win_rate(lineup, opponent, sims), lineup) for lineup in population]
         scored.sort(key=lambda x: x[0], reverse=True)
 
         best_rate, best_lineup = scored[0]
         print(f"Generation {gen + 1}: best win rate = {round(best_rate * 100, 1)}%")
 
-        # keep only the top survivors
+        history_rates.append(best_rate)
+        history_lineups.append(dict(best_lineup))
+
+        if best_rate > overall_best_rate:
+            overall_best_rate   = best_rate
+            overall_best_lineup = dict(best_lineup)
+
         survivors_list = [lineup for _, lineup in scored[:survivors]]
 
-        # mutate survivors to refill the population
         population = list(survivors_list)
         while len(population) < pop_size:
             parent = random.choice(survivors_list)
             population.append(mutate(parent, my_team))
 
-    # final score of the best lineup
-    final_rate = lineup_win_rate(best_lineup, opponent, sims * 2)
-    print(f"\nBest lineup win rate: {round(final_rate * 100, 1)}%")
+    print(f"\nBest lineup win rate: {round(overall_best_rate * 100, 1)}%")
     print("Players:")
-    for slot, player in best_lineup.items():
+    for slot, player in overall_best_lineup.items():
         print(f"  {slot}: {player.name}")
 
-    return best_lineup, final_rate
+    show_all(history_rates, history_lineups)
+
+    return overall_best_lineup, overall_best_rate
 
 
-find_best_lineup(barcelona,real_madrid)
-
-# what postions of the tiem does it pick each of the player
+find_best_lineup(barcelona, psg)

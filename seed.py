@@ -1,24 +1,6 @@
 from team import Team
 from players_class import Player
-
-
-
-# 6 prem teams
-
-
-
-
- 
-# ── FC BARCELONA ──────────────────────────────────────────────────────────────
-# OVR ratings (official FC 26 EA.com / SoFIFA Apr 2026):
-#   Raphinha 89, Pedri 89, Lamine Yamal 89, Lewandowski 88, Koundé 87,
-#   Ter Stegen 86 (injured), Frenkie de Jong 87, Dani Olmo 85,
-#   Szczesny 84, Joan Garcia 83, Gavi 83, Ferran Torres 83, Balde 83,
-#   Araujo 83, Pau Cubarsí 83, Rashford 81 (loan), Fermín 80,
-#   Christensen 80, Marc Casadó 79, Eric García 79, João Cancelo 84,
-#   Gerard Martín 74, Marc Bernal 73, Roony Bardghji 69
-# Attribute stats (PAC / SHO / PAS / DRI / DEF / PHY) from ea.com
- 
+## stats from fifa ratings
 barcelona = Team("Barcelona")
  
 # Goalkeeperss
@@ -109,7 +91,7 @@ liverpool.add_player(Player("Ibou Konaté",    "CB", "Liverpool", 28, 62, 82, 82
 liverpool.add_player(Player("Kerkez",         "LB", "Liverpool", 50, 68, 76, 74, 70, 87))  # 82 OVR
 liverpool.add_player(Player("Szoboszlai",     "CM", "Liverpool", 75, 82, 62, 78, 82, 78))  # 84 OVR
 liverpool.add_player(Player("Mac Allister",   "CM", "Liverpool", 68, 83, 68, 75, 80, 70))  # 84 OVR
-liverpool.add_player(Player("Gravenberch",    "CM", "Liverpool", 65, 78, 70, 80, 76, 76))  # 83 OVR
+liverpool.add_player(Player("Gravenberch",    "CDM","Liverpool", 65, 78, 70, 80, 76, 76))  # 83 OVR
 liverpool.add_player(Player("F. Wirtz",       "CAM","Liverpool", 82, 88, 55, 72, 88, 80))  # 89 OVR
 liverpool.add_player(Player("Salah",          "RW", "Liverpool", 88, 82, 45, 72, 88, 89))  # 91 OVR
 liverpool.add_player(Player("Gakpo",          "LW", "Liverpool", 80, 76, 42, 74, 82, 83))  # 83 OVR
@@ -129,8 +111,8 @@ arsenal.add_player(Player("Hincapié",         "LB", "Arsenal", 48, 70, 80, 76, 
 arsenal.add_player(Player("Calafiori",        "LB", "Arsenal", 55, 72, 78, 74, 70, 74))  # 81 OVR
 arsenal.add_player(Player("Declan Rice",      "CDM","Arsenal", 65, 82, 84, 85, 78, 72))  # 87 OVR
 arsenal.add_player(Player("Zubimendi",        "CDM","Arsenal", 60, 82, 82, 78, 76, 70))  # 84 OVR
-arsenal.add_player(Player("Ødegaard",         "CAM","Arsenal", 80, 90, 60, 68, 88, 74))  # 87 OVR
-arsenal.add_player(Player("E. Eze",           "CAM","Arsenal", 78, 82, 55, 70, 84, 78))  # 85 OVR
+arsenal.add_player(Player("Ødegaard",         "CM", "Arsenal", 80, 90, 60, 68, 88, 74))  # 87 OVR
+arsenal.add_player(Player("E. Eze",           "CM", "Arsenal", 78, 82, 55, 70, 84, 78))  # 85 OVR
 arsenal.add_player(Player("Merino",           "CM", "Arsenal", 68, 78, 72, 78, 74, 68))  # 82 OVR
 arsenal.add_player(Player("Saka",             "RW", "Arsenal", 80, 83, 55, 70, 86, 82))  # 87 OVR
 arsenal.add_player(Player("Martinelli",       "LW", "Arsenal", 76, 72, 42, 72, 82, 86))  # 83 OVR
@@ -175,7 +157,7 @@ chelsea.add_player(Player("Enzo Fernández","CM", "Chelsea", 68, 82, 65, 74, 80,
 chelsea.add_player(Player("Andrey Santos", "CM", "Chelsea", 60, 74, 68, 76, 72, 74))  # 78 OVR
 chelsea.add_player(Player("Cole Palmer",   "CAM","Chelsea", 86, 84, 45, 68, 88, 72))  # 87 OVR
 chelsea.add_player(Player("Pedro Neto",    "RW", "Chelsea", 72, 74, 38, 66, 82, 88))  # 82 OVR
-chelsea.add_player(Player("Nkunku",        "CAM","Chelsea", 76, 74, 45, 72, 82, 80))  # 82 OVR
+chelsea.add_player(Player("Nkunku",        "LW", "Chelsea", 76, 74, 45, 72, 82, 80))  # 82 OVR
 chelsea.add_player(Player("João Pedro",    "ST", "Chelsea", 76, 70, 38, 74, 78, 78))  # 81 OVR
 chelsea.add_player(Player("Jackson",       "ST", "Chelsea", 78, 68, 36, 76, 76, 84))  # 81 OVR
  
@@ -211,7 +193,7 @@ man_united.add_player(Player("L. Shaw",        "LB", "Man United", 45, 70, 76, 7
 man_united.add_player(Player("Casemiro",       "CDM","Man United", 55, 72, 80, 82, 66, 60))  # 81 OVR
 man_united.add_player(Player("M. Ugarte",      "CDM","Man United", 52, 72, 76, 78, 68, 70))  # 80 OVR
 man_united.add_player(Player("K. Mainoo",      "CM", "Man United", 60, 76, 68, 72, 74, 72))  # 79 OVR
-man_united.add_player(Player("Bruno Fernandes","CAM","Man United", 80, 88, 55, 74, 86, 72))  # 87 OVR
+man_united.add_player(Player("Bruno Fernandes","CM", "Man United", 80, 88, 55, 74, 86, 72))  # 87 OVR
 man_united.add_player(Player("Matheus Cunha",  "LW", "Man United", 76, 72, 42, 72, 80, 82))  # 84 OVR
 man_united.add_player(Player("B. Mbeumo",      "RW", "Man United", 80, 74, 42, 72, 80, 84))  # 85 OVR
 man_united.add_player(Player("Amad",           "RW", "Man United", 72, 68, 40, 65, 78, 80))  # 79 OVR
@@ -229,7 +211,7 @@ psg.add_player(Player("W. Pacho",       "CB", "PSG", 28, 65, 84, 82, 52, 78))   
 psg.add_player(Player("L. Hernández",   "CB", "PSG", 28, 64, 80, 80, 52, 74))   # 81 OVR
 psg.add_player(Player("Nuno Mendes",    "LB", "PSG", 60, 74, 78, 74, 76, 88))   # 84 OVR
 psg.add_player(Player("Vitinha",        "CM", "PSG", 72, 88, 65, 70, 90, 80))   # 89 OVR
-psg.add_player(Player("João Neves",     "CM", "PSG", 62, 82, 74, 74, 78, 74))   # 83 OVR
+psg.add_player(Player("João Neves",     "CDM","PSG", 62, 82, 74, 74, 78, 74))   # 83 OVR
 psg.add_player(Player("Fabián Ruiz",    "CM", "PSG", 68, 84, 62, 72, 80, 72))   # 83 OVR
 psg.add_player(Player("W. Zaïre-Emery","CM",  "PSG", 68, 76, 62, 72, 76, 80))   # 82 OVR
 psg.add_player(Player("Lee Kang In",    "CAM","PSG", 72, 78, 48, 66, 80, 72))   # 80 OVR

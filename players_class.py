@@ -9,10 +9,6 @@ class Player:
         self.physical = int(physical)
         self.dribbling = int(dribbling)
         self.pace = int(pace)
-        self.score = 0
 
     def __repr__(self):
         return f"{self.name} ({self.position}, {self.team})"
-    
-
-    
