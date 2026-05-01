@@ -1,4 +1,4 @@
-from scoring import score_match, score_fixed_lineup
+from scoring import score_match, score_fixed_lineup, score_player
 import seed
 import random
 from lineup import generate_lineup
@@ -52,19 +52,21 @@ def lineup_win_rate(fixed_lineup, opponent, n_sims):
 
 def mutate(lineup, team):
     """
-    Take a lineup and swap one player for a different valid option at the same position.
+    Find the weakest player in the lineup (lowest score for their slot) and swap
+    them for a different valid option at the same position.
     Returns a new lineup with that one change applied.
     """
-    new_lineup = dict(lineup)  # copy so we don't change the original
-    slot = random.choice(list(new_lineup.keys()))
-    position = SLOT_TO_POSITION[slot]
+    new_lineup = dict(lineup)
 
-    # find players on the team who play that position and aren't already in the lineup
+    # target the slot whose current player scores worst for that role
+    worst_slot = min(new_lineup.keys(), key=lambda slot: score_player(new_lineup[slot], slot))
+    position = SLOT_TO_POSITION[worst_slot]
+
     already_used = set(new_lineup.values())
     alternatives = [p for p in team.players if p.position == position and p not in already_used]
 
     if alternatives:
-        new_lineup[slot] = random.choice(alternatives)
+        new_lineup[worst_slot] = random.choice(alternatives)
 
     return new_lineup
 
@@ -111,4 +113,6 @@ def find_best_lineup(my_team, opponent, pop_size=20, generations=30, survivors=5
     return best_lineup, final_rate
 
 
-find_best_lineup(psg, real_madrid)
+find_best_lineup(barcelona,real_madrid)
+
+# what postions of the tiem does it pick each of the player
