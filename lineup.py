@@ -5,11 +5,7 @@ def get_candidates(team, position, used):
     Goes through every player on the team and returns a list of players
     who play the given position and have not already been picked.
     """
-    candidates = []
-    for player in team.players:
-        if player.position == position and player not in used:
-            candidates.append(player)
-    return candidates
+    return [p for p in team.players if p.position == position and p not in used]
 
 
 def pick(team, position, used):
